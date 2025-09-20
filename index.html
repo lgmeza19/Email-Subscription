@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Subscription</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="shorcut icon" href="G7_logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="hero">
+        <h3>COOMING SOON!</h3>
+        <h1>OurBrand New<br>Website is on the way</h1>
+        <p>Subscribe for be the first to know about the latest news</p>
+        <form name="submit-to-google-sheet">
+            <input type="email" name="Email" placeholder="Please enter your email" required id="inputEmail">
+            <button type="submit" id="btn"><img src="https://img.icons8.com/?size=100&id=12582&format=png&color=2f2b47" alt="subm-img" width="30px" id="subm-img"></button>
+        </form>
+        <span id="msg"></span>
+    </div>
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyi4JZ3b5l4LUe-MNnS0hsCP9IlruLDCUNHDvrOqhrew_Bo0pbZc-DaJ_uMu4qgiTdi/exec';
+        const form = document.forms['submit-to-google-sheet'];
+        const msg = document.getElementById("msg");
+        const subImg = document.getElementById("subm-img");
+        const btn = document.getElementById("btn");
+        const inputEmail = document.getElementById("inputEmail");
+
+        form.addEventListener('submit', e => {
+            e.preventDefault()
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                msg.textContent = "Thanks for subscribing!";
+                setTimeout(()=>{
+                    msg.textContent = "";
+                    subImg.style.animation = "none";
+                }, 4000);
+                form.reset();
+            })
+            .catch(error => console.error('Error!', error.message));
+        });
+
+        btn.addEventListener("click", () =>{
+            if(inputEmail.value !== ""){
+                subImg.style.animation = "planeFly 5s ease-in-out infinite";
+            }
+        })
+
+        
+</script>
+</body>
+</html>

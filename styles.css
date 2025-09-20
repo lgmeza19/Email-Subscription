@@ -1,0 +1,89 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Oswald", sans-serif;
+}
+.hero{
+    width: 100%;
+    height: 100vh;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url(g7_img.jpeg);
+    background-size: cover;
+    background-position: center;
+    padding: 10px 10%;
+    color: #fff;
+}
+.hero h3{
+    margin-top: 17%;
+    font-weight: 200;
+    font-size: 30px;
+    color: #7f7dfc;
+}
+
+.hero h1{
+    margin-top: 15px;
+    font-size: 50px;
+}
+
+.hero p{
+    margin: 10px 0 50px;
+}
+
+form{
+    background: #fff;
+    display: flex;
+    width: fit-content;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+form input{
+    border: 0;
+    outline: 0;
+    padding: 10px 20px;
+    height: 70px;
+    width: 400px;
+    font-size: 16px;
+}
+
+form button{
+    background-color: #bac1dd;
+    border: 0;
+    outline: 0;
+    height: 70px;
+    width: 100px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+form button:hover{
+    background-color: #8584bb;
+    transform: scale(1.05);
+}
+
+@keyframes planeFly {
+  0% {
+    transform: translate(-20px, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate(30px, -30px) rotate(15deg) scale(1.1);
+  }
+  50% {
+    transform: translate(60px, -80px) rotate(-10deg) scale(1.2);
+  }
+  75% {
+    transform: translate(130px, -50px) rotate(20deg) scale(1.1);
+  }
+  100% {
+    transform: translate(200px, 0) rotate(0deg) scale(1);
+  }
+}
+/* form button:active #subm-img{
+    transform: scale(1.3) rotate(20deg);
+} */
+
+span{
+    color: #a4a3e9;
+    margin-top: 12px;
+    display: block;
+}
